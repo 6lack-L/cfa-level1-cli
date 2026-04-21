@@ -1,4 +1,4 @@
-# CFA Level 1 CLI Financial Calculator
+# CFA CLI Financial Calculator
 
 This project is a command-line interface (CLI) financial calculator that implements various quantitative formulas and valuations covered in the CFA Level 1 curriculum. The calculator provides functionalities for time value of money calculations, cash flow analysis, bond and equity valuations, portfolio management, derivatives pricing, currency conversions, and statistical analysis.
 
