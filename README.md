@@ -30,7 +30,7 @@ This project is a command-line interface (CLI) financial calculator that impleme
 
 To run the financial calculator, execute the following command in your terminal:
 ```
-python -m src.cfacalc.cli
+python -m src.cli
 ```
 
 Follow the prompts to select the desired calculation and input the required values.
