@@ -38,6 +38,7 @@ class DescriptiveStatistics:
         :return: Mode of the values
         """
         from collections import Counter
+
         if not data:
             return None
         count = Counter(data)
@@ -46,28 +47,42 @@ class DescriptiveStatistics:
         return modes if len(modes) < len(data) else None
 
     @staticmethod
-    def standard_deviation(data):
+    def standard_deviation(data, sample=False):
         """
         Calculate the standard deviation of a list of numbers.
 
         :param data: List of numerical values
+        :param sample: Use sample standard deviation when True
         :return: Standard deviation of the values
         """
         if not data:
             return 0
         mean_value = DescriptiveStatistics.mean(data)
-        variance = sum((x - mean_value) ** 2 for x in data) / len(data)
-        return variance ** 0.5
+        n = len(data)
+        denominator = n - 1 if sample else n
+        if denominator <= 0:
+            raise ValueError(
+                "At least two observations are required for sample standard deviation."
+            )
+        variance = sum((x - mean_value) ** 2 for x in data) / denominator
+        return variance**0.5
 
     @staticmethod
-    def variance(data):
+    def variance(data, sample=False):
         """
         Calculate the variance of a list of numbers.
 
         :param data: List of numerical values
+        :param sample: Use sample variance when True
         :return: Variance of the values
         """
         if not data:
             return 0
         mean_value = DescriptiveStatistics.mean(data)
-        return sum((x - mean_value) ** 2 for x in data) / len(data)
+        n = len(data)
+        denominator = n - 1 if sample else n
+        if denominator <= 0:
+            raise ValueError(
+                "At least two observations are required for sample variance."
+            )
+        return sum((x - mean_value) ** 2 for x in data) / denominator

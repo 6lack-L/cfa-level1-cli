@@ -1,4 +1,7 @@
-from scipy.stats import norm, binom
+from math import exp, factorial
+
+from scipy.stats import binom, norm
+
 
 def normal_distribution(x, mean, std_dev):
     """
@@ -9,7 +12,10 @@ def normal_distribution(x, mean, std_dev):
     :param std_dev: The standard deviation of the distribution
     :return: Cumulative probability
     """
+    if std_dev <= 0:
+        raise ValueError("std_dev must be greater than 0.")
     return norm.cdf(x, mean, std_dev)
+
 
 def binomial_distribution(n, k, p):
     """
@@ -20,7 +26,14 @@ def binomial_distribution(n, k, p):
     :param p: Probability of success on an individual trial
     :return: Probability of k successes
     """
+    if n < 0:
+        raise ValueError("n must be non-negative.")
+    if k < 0 or k > n:
+        raise ValueError("k must be between 0 and n.")
+    if p < 0 or p > 1:
+        raise ValueError("p must be between 0 and 1.")
     return binom.pmf(k, n, p)
+
 
 def poisson_distribution(lambd, k):
     """
@@ -30,7 +43,12 @@ def poisson_distribution(lambd, k):
     :param k: Actual number of events
     :return: Probability of k events
     """
-    return (lambd ** k * np.exp(-lambd)) / np.math.factorial(k)
+    if lambd <= 0:
+        raise ValueError("lambd must be greater than 0.")
+    if k < 0:
+        raise ValueError("k must be non-negative.")
+    return (lambd**k * exp(-lambd)) / factorial(k)
+
 
 def uniform_distribution(a, b, x):
     """
@@ -41,10 +59,13 @@ def uniform_distribution(a, b, x):
     :param x: Value to evaluate
     :return: Probability density
     """
+    if b <= a:
+        raise ValueError("b must be greater than a.")
     if a <= x <= b:
         return 1 / (b - a)
     else:
         return 0
+
 
 def exponential_distribution(lambd, x):
     """
@@ -54,4 +75,6 @@ def exponential_distribution(lambd, x):
     :param x: Value to evaluate
     :return: Cumulative probability
     """
-    return 1 - np.exp(-lambd * x) if x >= 0 else 0
+    if lambd <= 0:
+        raise ValueError("lambd must be greater than 0.")
+    return 1 - exp(-lambd * x) if x >= 0 else 0
